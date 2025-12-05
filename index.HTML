@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Verificación de Certificados</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #000; /* Fondo negro */
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    .container {
+      background: #111;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.2);
+      max-width: 400px;
+      margin: auto;
+    }
+    img.logo {
+      width: 120px;
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #0078D7;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="logo.png" alt="Logo de la empresa" class="logo">
+    <h2>Verificación de Certificados</h2>
+    <input type="text" id="certNumber" placeholder="Ingrese número de certificado">
+    <br>
+    <button onclick="verificar()">Verificar</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    // Lista de certificados válidos con datos extra
+    const certificadosValidos = {
+      "ABC123": { tecnico: "Juan Pérez", vigencia: "31/12/2025" },
+      "XYZ789": { tecnico: "María López", vigencia: "15/06/2026" },
+      "CERT2025": { tecnico: "Carlos Ramírez", vigencia: "01/01/2027" }
+    };
+
+    function verificar() {
+      const numero = document.getElementById("certNumber").value.trim();
+      const resultado = document.getElementById("resultado");
+
+      if (certificadosValidos[numero]) {
+        const datos = certificadosValidos[numero];
+        resultado.innerHTML = 
+          `✅ Certificado válido<br>
+           Técnico vertical: <strong>${datos.tecnico}</strong><br>
+           Vigencia hasta: <strong>${datos.vigencia}</strong>`;
+        resultado.style.color = "lightgreen";
+      } else {
+        resultado.textContent = "❌ Certificado no encontrado";
+        resultado.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
